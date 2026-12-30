@@ -1,38 +1,977 @@
 <!doctype html>
-<html lang="en" class="dark">
-  <head>
-    <script>
-      // Prevent flash by setting theme before page renders
-      (function() {
-        const theme = localStorage.getItem('theme');
-        if (theme === 'light') {
-          document.documentElement.classList.remove('dark');
-        }
-      })();
-    </script>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jessi Huang | CS Student & Software Engineer</title>
-    <meta name="description" content="Jessi Huang - CS Student at UWaterloo building thoughtful software at the intersection of AI, resilience, and human-centered design." />
-    <meta name="author" content="Jessi Huang" />
-    <meta name="keywords" content="Jessi Huang, Software Engineer, CS Student, UWaterloo, AI, Full-Stack Developer, Portfolio" />
-    
-    <meta property="og:title" content="Jessi Huang | CS Student & Software Engineer" />
-    <meta property="og:description" content="CS Student at UWaterloo building thoughtful software at the intersection of AI, resilience, and human-centered design." />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://me.simplyjec.com/og-image.png" />
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <link rel="icon" type="image/png" href="/og-image.png" />
-    <link rel="canonical" href="https://me.simplyjec.com" />
-    
-    <!-- OCR B Std Regular Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="/assets/index-0Xi4AvXa.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-D0xo5kdi.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<!-- ============ PAGE TITLE, DESCRIPTION, SOCIAL PREVIEW ============ -->
+<title>Jessi Huang, software engineer</title>
+<meta name="description" content="Jessi Huang studies computer science at the University of Waterloo and builds backend and distributed systems.">
+<link rel="canonical" href="https://me.simplyjec.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://me.simplyjec.com/">
+<meta property="og:title" content="Jessi Huang">
+<meta property="og:description" content="Computer science at Waterloo. Backend and distributed systems.">
+<meta property="og:image" content="https://me.simplyjec.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jessi Huang, on a soft grid of pastel squares">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Favicon: four pastel squares, drawn inline so there is no extra file -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23F0B9AF' d='M2 2h14v14H2z'/%3E%3Cpath fill='%23F0DC8C' d='M16 2h14v14H16z'/%3E%3Cpath fill='%23B9D6B2' d='M2 16h14v14H2z'/%3E%3Cpath fill='%23A9C9DA' d='M16 16h14v14H16z'/%3E%3C/svg%3E">
+
+<!-- ============ THEME, SET BEFORE FIRST PAINT ============
+     Uses the visitor's saved choice, or their system setting. -->
+<meta name="theme-color" content="#FBF8F1">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('jh-theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#1A1816' : '#FBF8F1';
+  })();
+</script>
+
+<!-- ============ FONTS ============ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..500&family=Instrument+Sans:wght@400&display=swap">
+
+<style>
+/* ============ COLOURS ============
+   @property lets the browser fade a variable, so light and dark crossfade.
+   The background squares have their own colours, in the script below. */
+@property --bg   { syntax: '<color>'; inherits: true; initial-value: #FBF8F1; }
+@property --text { syntax: '<color>'; inherits: true; initial-value: #2B2724; }
+@property --soft { syntax: '<color>'; inherits: true; initial-value: #6B635B; }
+
+:root {
+  color-scheme: light;
+  --bg: #FBF8F1;
+  --text: #2B2724;
+  --soft: #6B635B;
+  --select: #F3DFA6;
+  transition: --bg .6s ease, --text .6s ease, --soft .6s ease;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1A1816;
+  --text: #F3EDE3;
+  --soft: #ACA398;
+  --select: #5C4A2C;
+}
+
+/* ============ TYPE AND BASICS ============ */
+:root {
+  --display: 'Bricolage Grotesque', 'Avenir Next', 'Segoe UI', sans-serif;
+  --body: 'Instrument Sans', 'Avenir Next', 'Segoe UI', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  color: var(--text);
+  font: 400 1rem/1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--select); }
+
+a { color: inherit; }
+:focus-visible { outline: 1.5px solid var(--text); outline-offset: 2px; border-radius: 6px; }
+
+/* ============ LAYOUT: one slim column ============ */
+#squares { position: fixed; inset: 0; width: 100%; height: 100lvh; z-index: -1; pointer-events: none; }
+
+.page {
+  max-width: 37rem;
+  margin: 0 auto;
+  padding: clamp(5rem, 12vh, 7rem) 1.5rem clamp(3rem, 8vh, 5rem);
+  animation: arrive .9s ease both;
+}
+@keyframes arrive { from { opacity: 0; } }
+
+/* ============ ICONS ============
+   Thin line icons. The drawings are at the top of <body>. */
+.icon {
+  display: inline-grid; place-items: center;
+  width: 2.5rem; height: 2.5rem;            /* comfortable to tap, small to look at */
+  color: var(--soft); background: none; border: 0; cursor: pointer;
+  transition: color .25s ease;
+}
+.icon:hover { color: var(--text); }
+.icon svg {
+  width: 1.125rem; height: 1.125rem;
+  fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round;
+}
+#theme { position: absolute; top: 1.25rem; right: 1.25rem; }
+[data-theme="light"] .sun, [data-theme="dark"] .moon { display: none; }
+
+/* ============ INTRO ============ */
+.intro { margin-bottom: 2.5rem; }
+.name { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+h1 { font-size: 2.375rem; font-weight: 300; line-height: 1.15; letter-spacing: -.025em; }
+.contact { display: flex; margin-right: -.7rem; }
+.intro p { font-size: 1.0625rem; line-height: 1.5; }
+.intro .name + p { margin-top: .6rem; }
+.intro .now { color: var(--soft); }
+
+/* ============ UPDATES: a small pill that opens into a timeline ============
+   One shape: closed it shows the newest update, open it grows downwards.
+   The list of updates is in the header, just under the intro lines. */
+:root {
+  --pill: rgb(255 255 255 / .45); --pill-hover: rgb(255 255 255 / .72);
+  --hairline: rgb(255 255 255 / .85); --shade: rgb(90 70 55 / .1);
+  --thread: #EBDDD6; --dot: #DD948E;
+}
+:root[data-theme="dark"] {
+  --pill: rgb(255 255 255 / .06); --pill-hover: rgb(255 255 255 / .11);
+  --hairline: rgb(255 255 255 / .12); --shade: rgb(0 0 0 / .3);
+  --thread: #665A54; --dot: #D9918B;
+}
+.updates {
+  --glide: .45s cubic-bezier(.3, .7, .2, 1);
+  width: fit-content; min-width: 0; max-width: 100%; margin-top: 1.25rem;
+  border: 1px solid var(--hairline); border-radius: 1.1rem;
+  background: var(--pill); box-shadow: 0 1px 3px var(--shade);
+  font-size: .86rem; line-height: 1.45;
+  transition: background .25s ease, min-width var(--glide);
+}
+.updates:has(.pill:hover) { background: var(--pill-hover); }
+.updates:has([aria-expanded="true"]) { min-width: min(20rem, 100%); }   /* room to read if the newest update is very short */
+.pill {
+  display: flex; align-items: center; gap: .5rem; width: 100%; padding: .4rem .7rem;
+  color: var(--text); background: none; border: 0; font: inherit; text-align: left; cursor: pointer;
+}
+.pill:focus-visible { border-radius: 1.1rem; }
+.pill .words { flex: 1; display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--glide); }
+.pill .words > * { grid-area: 1 / 1; }
+.pill .latest { min-height: 0; overflow: hidden; text-wrap: balance; }
+.pill .month { flex: none; }
+.pill .month, .pill .label { color: var(--soft); }
+.pill .dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--dot); animation: pulse 1.6s ease-out .9s 1; }
+@keyframes pulse {
+  from { box-shadow: 0 0 0 0 var(--dot); }
+  to   { box-shadow: 0 0 0 9px transparent; }
+}
+.pill svg {
+  flex: none; width: .7rem; height: .7rem; fill: none; stroke: var(--soft);
+  stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--glide);
+}
+/* Open: the newest update moves into the timeline and the top line says "Updates" */
+.pill .dot, .pill .latest, .pill .month, .pill .label { transition: opacity .25s ease, visibility .25s; }
+.pill[aria-expanded="false"] .label,
+.pill[aria-expanded="true"] :is(.dot, .latest, .month) { opacity: 0; visibility: hidden; }
+.pill[aria-expanded="true"] .words { grid-template-rows: 0fr; }
+.pill[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+.timeline {
+  display: grid; grid-template-rows: 1fr; width: 0; min-width: 100%;      /* always as wide as the pill */
+  transition: grid-template-rows var(--glide), opacity .3s ease, visibility .45s;
+}
+.timeline[inert] { grid-template-rows: 0fr; opacity: 0; visibility: hidden; }
+.timeline > div { overflow: hidden; min-height: 0; }
+.timeline ol { list-style: none; padding: .35rem .7rem 1rem; }
+.timeline li { position: relative; padding-left: calc(7px + .5rem); text-wrap: pretty; overflow-wrap: anywhere; }
+.timeline li + li { margin-top: .8rem; }
+.timeline li::before {                      /* dot: outlined, and filled for the newest */
+  content: ''; box-sizing: border-box; position: absolute; left: 0; top: .37rem; width: 7px; height: 7px;
+  border: 1px solid var(--dot); border-radius: 50%;
+}
+.timeline li:first-child::before { background: var(--dot); }
+.timeline li:not(:last-child)::after {      /* the thin line down to the next dot */
+  content: ''; position: absolute; left: 3px; top: calc(.37rem + 7px); bottom: -1.17rem; width: 1px; background: var(--thread);
+}
+.timeline time { display: block; color: var(--soft); font-size: .8125rem; }
+.timeline a { text-decoration-thickness: 1px; text-decoration-color: var(--dot); text-underline-offset: .2em; }
+
+/* ============ ENTRIES ============ */
+.entry + .entry { margin-top: 1.9rem; }
+.entry h2, .entry h3 {
+  display: flex; align-items: center; min-height: 2rem;
+  font-size: 1.1875rem; font-weight: 400; line-height: 1.3; letter-spacing: -.012em;
+}
+.entry .icon { margin: -.25rem 0 -.25rem .1rem; }
+.entry .role { color: var(--soft); font-size: .9375rem; }
+.when { white-space: nowrap; }
+.points { list-style: none; margin-top: .4rem; }
+.points li { position: relative; padding-left: 1.1rem; text-wrap: pretty; }
+.points li + li { margin-top: .15rem; }
+.points li::before {
+  content: ''; position: absolute; left: .1rem; top: .68em;
+  width: .25rem; height: .25rem; border-radius: 50%; background: var(--text);
+}
+
+/* ============ PROJECTS: one line each, click to read more ============ */
+.projects { margin-top: 2.75rem; }
+.projects h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.row { position: relative; display: flex; flex-wrap: wrap; align-items: center; min-height: 2.5rem; }
+.row h3 { font-size: 1.0625rem; font-weight: 400; letter-spacing: -.012em; }
+.row button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
+.row button::before { content: ''; position: absolute; inset: 0 -.6rem; border-radius: 6px; }   /* the whole line is clickable */
+.row button:focus-visible { outline: none; }
+.row button:focus-visible::before { outline: 1.5px solid var(--text); }
+.row .icon { position: relative; height: 2rem; }
+.gist { margin-left: auto; padding-left: 1rem; color: var(--soft); font-size: .9375rem; transition: color .25s ease; }
+.plus { flex: none; pointer-events: none; width: .75rem; height: .75rem; margin-left: 1rem; fill: none; stroke: var(--soft); stroke-width: 1.2; stroke-linecap: round; transition: transform .45s cubic-bezier(.3, .7, .2, 1), stroke .25s ease; }
+.row:hover .gist { color: var(--text); }
+.row:hover .plus { stroke: var(--text); }
+.project:has([aria-expanded="true"]) .plus { transform: rotate(135deg); }
+.more { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .45s cubic-bezier(.3, .7, .2, 1), opacity .35s ease, visibility .45s; }
+.more[inert] { grid-template-rows: 0fr; opacity: 0; visibility: hidden; }
+.more > div { overflow: hidden; min-height: 0; }
+.more .points { margin: 0; padding: .1rem 0 1.1rem; }
+@media (max-width: 38rem) {                 /* phones: the short description goes under the name */
+  .row { padding: .35rem 0; }
+  .plus { margin-left: auto; }
+  .gist { order: 1; width: 100%; margin: -.2rem 0 0; padding: 0; }
+}
+
+/* ============ PHOTOS: a strip that is always moving, a little wider than the text ============ */
+.photos {
+  position: relative; left: 50%; transform: translateX(-50%);
+  width: min(52rem, 100vw - 2rem); height: 17.5rem; margin-top: 3.5rem;
+  cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.photos:active { cursor: grabbing; }
+.photos:focus-visible { outline-offset: 10px; }
+.photos canvas {
+  position: absolute; inset: -16px 0; width: 100%; height: calc(100% + 32px); pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+@media (max-width: 38rem) { .photos { height: 13.75rem; } }
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion: reduce) {
+  *, :root { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+
+<body>
+<canvas id="squares" aria-hidden="true"></canvas>
+
+<!-- ============ ICON DRAWINGS ============
+     Use one with <svg><use href="#i-github"/></svg> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.500-7-3m14 6v-3.870a3.370 3.370 0 0 0-.940-2.610c3.140-.350 6.440-1.540 6.440-7A5.440 5.440 0 0 0 20 4.770 5.070 5.070 0 0 0 19.910 1S18.730.650 16 2.480a13.380 13.380 0 0 0-7 0C6.270.650 5.090 1 5.090 1A5.070 5.070 0 0 0 5 4.770a5.440 5.440 0 0 0-1.500 3.780c0 5.420 3.300 6.610 6.440 7A3.370 3.370 0 0 0 9 18.130V22"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6.500L2 7"/></symbol>
+  <symbol id="i-paper" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.800A9 9 0 1 1 11.200 3 7 7 0 0 0 21 12.800z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.500"/><path d="M12 1.500v2M12 20.500v2M4.600 4.600 6 6M18 18l1.400 1.400M1.500 12h2M20.500 12h2M4.600 19.400 6 18M18 6l1.400-1.400"/></symbol>
+</svg>
+
+<div class="page">
+
+  <!-- ============ INTRO ============ -->
+  <header class="intro">
+    <div class="name">
+      <h1>Jessi Huang</h1>
+      <nav class="contact" aria-label="Contact">
+        <a class="icon" href="https://linkedin.com/in/jessi-huang" aria-label="LinkedIn" title="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
+        <a class="icon" href="https://github.com/jess-tech-lab" aria-label="GitHub" title="GitHub"><svg><use href="#i-github"/></svg></a>
+        <a class="icon" href="mailto:jessihuang07@gmail.com" aria-label="Email" title="Email"><svg><use href="#i-mail"/></svg></a>
+      </nav>
+    </div>
+    <p>CS @ University of Waterloo</p>
+    <!-- >>> INCOMING, 1 of 2: delete this <span> on January 5 <<< -->
+    <p class="now"><span>Incoming</span> SWE @ Terminal (YC S23)</p>
+
+    <!-- ============ UPDATES ============
+         A pill showing the newest update. It opens to show the latest six. -->
+    <div class="updates">
+      <button class="pill" type="button" aria-expanded="false" aria-controls="timeline">
+        <span class="dot"></span>
+        <span class="words"><span class="latest"></span><span class="label">Updates</span></span>
+        <span class="month"></span>
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>
+      </button>
+      <div class="timeline" id="timeline" inert><div><ol aria-label="Updates, newest first"></ol></div></div>
+    </div>
+    <script>
+    /* >>> UPDATES LIST: newest first. To post an update, add one line at the top. <<<
+       link is optional: leave it as "" for plain text. */
+    const UPDATES = [
+      { date: "Dec 30, 2026", text: "Published Diomede paper in Journal of Imaging Informatics in Medicine!", link: "" },
+      { date: "Aug 26, 2026", text: "Finished Google Summer of Code", link: "https://github.com/jess-tech-lab/Diomede" },
+      { date: "Apr 30, 2026", text: "Proposal accepted! Officially a Google Summer of Code contributor", link: "" },
+      { date: "Mar 23, 2026", text: "Demoed to a room full of makers at Socratica Waterloo", link: "" },
+      { date: "Mar 7, 2026", text: "Took our senior care voice assistant to CUCAI, the Canadian Undergraduate Conference on AI", link: "" },
+    ];
+
+    (() => {
+      const box = document.querySelector('.updates'), pill = box.querySelector('.pill'), timeline = box.querySelector('.timeline');
+      pill.querySelector('.latest').textContent = UPDATES[0].text;
+      pill.querySelector('.month').textContent = UPDATES[0].date.slice(0, 3);
+      for (const { date, text, link } of UPDATES.slice(0, 6)) {
+        const item = document.createElement('li'), when = document.createElement('time'), what = document.createElement(link ? 'a' : 'span');
+        when.textContent = date; what.textContent = text;
+        if (link) what.href = link;
+        item.append(when, what);
+        timeline.querySelector('ol').append(item);
+      }
+      function show(open) {
+        timeline.inert = !open;
+        pill.setAttribute('aria-expanded', open);
+      }
+      pill.addEventListener('click', () => show(timeline.inert));
+      // Clicking an empty part of the page closes it. Links and buttons are left out so the page never shifts as you use them.
+      document.addEventListener('click', e => { if (!box.contains(e.target) && !e.target.closest('a, button, .photos')) show(false); });
+      document.addEventListener('keydown', e => {
+        if (e.key !== 'Escape' || timeline.inert) return;
+        if (timeline.contains(document.activeElement)) pill.focus();
+        show(false);
+      });
+    })();
+    </script>
+  </header>
+
+  <!-- ============ EXPERIENCE ============
+       Newest first. To add a role, copy one <article> block. -->
+  <main>
+
+    <!-- Terminal -->
+    <article class="entry">
+      <h2>Terminal</h2>
+      <!-- >>> INCOMING, 2 of 2: delete this <span> on January 5 <<< -->
+      <p class="role">Software Engineering Intern<span>, Incoming</span>, <span class="when">January 2027</span></p>
+      <ul class="points">
+        <li>Joining the backend team</li>
+        <li>Working on a unified API for commercial fleet data</li>
+      </ul>
+    </article>
+
+    <!-- Google Summer of Code, with the Diomede paper -->
+    <article class="entry">
+      <h2>Google Summer of Code
+        <a class="icon" href="https://github.com/jess-tech-lab/Diomede" aria-label="Diomede on GitHub" title="Diomede on GitHub"><svg><use href="#i-github"/></svg></a>
+        <!-- >>> PAPER LINK: when the paper is online, add its address and remove these comment marks
+        <a class="icon" href="PAPER-ADDRESS" aria-label="Read the Diomede paper" title="Read the paper"><svg><use href="#i-paper"/></svg></a>
+        <<< -->
+      </h2>
+      <p class="role">Software Engineer Contributor, <span class="when">May to Aug 2026</span></p>
+      <ul class="points">
+        <li>Published “Towards Dynamic DICOM Endpoints with Diomede” in the Journal of Imaging Informatics in Medicine</li>
+        <li>Built Diomede, a fault-tolerant service that routes medical scans across 4 cloud regions</li>
+        <li>Picks the best server from live network speed, storage and workload, with 99.9%+ of transfers succeeding under simulated congestion</li>
+        <li>Processes scans in parallel, for 4x the throughput of one at a time</li>
+        <li>Load tested at 1,256 requests per second, with 90% test coverage</li>
+      </ul>
+    </article>
+
+    <!-- OpenText -->
+    <article class="entry">
+      <h2>OpenText</h2>
+      <p class="role">Cloud Engineer Intern, <span class="when">May to Aug 2026</span></p>
+      <ul class="points">
+        <li>Built a Python and Bash pipeline that turns 200+ operations guides into a checked, standard format</li>
+        <li>Improved fault detection for cloud software serving 120,000+ clients, by analyzing monitoring data from 16 services</li>
+      </ul>
+    </article>
+
+    <!-- WAT.ai -->
+    <article class="entry">
+      <h2>WAT.ai
+        <a class="icon" href="https://oamtsptxvibjauhz.public.blob.vercel-storage.com/CUCAI2026/CUCAI2026_paper_id_19.pdf" aria-label="Read the senior care assistant paper (PDF)" title="Read the paper (PDF)"><svg><use href="#i-paper"/></svg></a>
+      </h2>
+      <p class="role">Software Engineer and Team Lead, <span class="when">Oct 2025 to Apr 2026</span></p>
+      <ul class="points">
+        <li>Led a team of six building a voice assistant for senior care, published at CUCAI 2026</li>
+        <li>Built the step that sends each spoken request to the right place, such as Google Calendar, with 97% accuracy</li>
+        <li>Cut AI token use by 85% by retrieving only relevant context</li>
+      </ul>
+    </article>
+
+    <!-- ============ PROJECTS ============
+         Each line opens when clicked. The heading is there for screen readers only. -->
+    <section class="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+
+      <div class="project">
+        <div class="row">
+          <h3><button type="button" aria-expanded="false" aria-controls="ebay">eBay ML Competition</button></h3>
+          <p class="gist">Language models that read car listings</p>
+          <svg class="plus" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .8v10.400M.8 6h10.400"/></svg>
+        </div>
+        <div class="more" id="ebay" inert><div>
+          <ul class="points">
+            <li>Fine-tuned six language models to pull details from vehicle listing titles</li>
+            <li>Raised the score from 0.810 to 0.947 by combining the best version of each model</li>
+            <li>Taught it to answer only when confident, which added 0.14 to its F-score</li>
+            <li>Ranked 6th on the quiz leaderboard</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="project">
+        <div class="row">
+          <h3><button type="button" aria-expanded="false" aria-controls="threader">Threader AI</button></h3>
+          <a class="icon" href="https://github.com/jess-tech-lab/threader-ai" aria-label="Threader AI on GitHub" title="GitHub"><svg><use href="#i-github"/></svg></a>
+          <p class="gist">User feedback into a product roadmap</p>
+          <svg class="plus" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .8v10.400M.8 6h10.400"/></svg>
+        </div>
+        <div class="more" id="threader" inert><div>
+          <ul class="points">
+            <li>Turns Reddit feedback into a prioritized product roadmap</li>
+            <li>Multi-step AI pipeline finds the root cause of each complaint</li>
+            <li>Scores every issue on impact, urgency and effort</li>
+            <li>Shows the results in a simple React dashboard</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="project">
+        <div class="row">
+          <h3><button type="button" aria-expanded="false" aria-controls="nettacker">OWASP Nettacker</button></h3>
+          <a class="icon" href="https://github.com/OWASP/Nettacker" aria-label="OWASP Nettacker on GitHub" title="GitHub"><svg><use href="#i-github"/></svg></a>
+          <p class="gist">Open-source security scanner</p>
+          <svg class="plus" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .8v10.400M.8 6h10.400"/></svg>
+        </div>
+        <div class="more" id="nettacker" inert><div>
+          <ul class="points">
+            <li>Fixed a macOS crash in this 5.8K‑star project by tracing it to how Flask reloads in debug mode</li>
+            <li>Added detection for a Langflow vulnerability (CVE-2025-3248), tested against live responses in Docker</li>
+            <li>Both changes are merged</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="project">
+        <div class="row">
+          <h3><button type="button" aria-expanded="false" aria-controls="tennis">WTA Tennis Predictor</button></h3>
+          <a class="icon" href="https://github.com/jess-tech-lab/tennis_predictions" aria-label="WTA Tennis Predictor on GitHub" title="GitHub"><svg><use href="#i-github"/></svg></a>
+          <p class="gist">Match winners from 12 years of data</p>
+          <svg class="plus" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .8v10.400M.8 6h10.400"/></svg>
+        </div>
+        <div class="more" id="tennis" inert><div>
+          <ul class="points">
+            <li>Predicts match winners with 63.9% accuracy</li>
+            <li>Built on 34,249 matches and 1,404 players over 12 years</li>
+            <li>Looks at ranking, court surface, rest between matches and past results</li>
+            <li>Compared two kinds of model, then tested on the 2024 season</li>
+          </ul>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ============ PHOTOS ============
+         The list of photos is in the last script on this page. -->
+    <div class="photos" role="group" aria-label="Photos. Use the left and right arrow keys to move." tabindex="0">
+      <canvas role="img"></canvas>
+    </div>
+  </main>
+</div>
+
+<!-- ============ LIGHT / DARK BUTTON ============ -->
+<button class="icon" id="theme" type="button"><svg class="moon"><use href="#i-moon"/></svg><svg class="sun"><use href="#i-sun"/></svg></button>
+
+<script>
+/* ============ LIGHT / DARK TOGGLE ============
+   Follows the system until the visitor picks a mode, then remembers it. */
+const root = document.documentElement;
+const themeButton = document.getElementById('theme');
+const systemDark = matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => root.dataset.theme === 'dark';
+
+function setTheme(theme) {
+  root.dataset.theme = theme;
+  const next = theme === 'dark' ? 'light' : 'dark';
+  themeButton.setAttribute('aria-label', 'Switch to ' + next + ' mode');
+  themeButton.title = 'Switch to ' + next + ' mode';
+  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#1A1816' : '#FBF8F1';
+  dispatchEvent(new Event('themechange'));
+}
+setTheme(root.dataset.theme);
+
+themeButton.addEventListener('click', () => {
+  const theme = isDark() ? 'light' : 'dark';
+  try { localStorage.setItem('jh-theme', theme); } catch (e) {}
+  setTheme(theme);
+});
+systemDark.addEventListener('change', e => {
+  let saved = null;
+  try { saved = localStorage.getItem('jh-theme'); } catch (err) {}
+  if (!saved) setTheme(e.matches ? 'dark' : 'light');
+});
+</script>
+
+<script>
+/* ============ BACKGROUND: SILK SQUARES ============
+   Each square has two numbers from 0 to 1:
+     lift = how far it has risen (size and shadow), falls quickly
+     tint = how rich its colour is, fades more slowly, which leaves the trail
+   Every frame they ease towards a target set by the mouse and any ripples.
+   When nothing is changing, the loop stops completely. */
+(() => {
+  /* ---- Settings to play with ---- */
+  const SET = {
+    size: 56,            // ideal square size in px (stays between 56 and 72)
+    reach: 2.0,          // how far the mouse is felt, in squares
+    grow: 0.12,          // how much a fully lifted square grows
+    rise: 90,            // ms, how quickly squares rise
+    settle: 240,         // ms, about 95% settled after 3x this
+    trail: 430,          // ms, same idea for colour
+    textLift: 0.08,      // share of the lift allowed behind text
+    textTint: 0.25,      // share of the colour allowed behind text
+    rippleSpeed: 0.46,   // px per ms
+    rippleLife: 1500,    // ms
+    ripplePower: 0.7
+  };
+  /* rest / full = how much of each pastel shows at rest and when lifted */
+  const LIGHT = {
+    bg: '#FBF8F1', rest: 0.21, full: 1.75,
+    pastels: ['#F6DDD8', '#F8E3CF', '#F6EDC9', '#DCE9D8', '#D6E6EE', '#E3DCEF'],
+    shadow: [92, 74, 58], shadowAlpha: 0.22, glow: 0
+  };
+  const DARK = {
+    bg: '#1A1816', rest: 0.17, full: 1.25,
+    pastels: ['#4A3336', '#4B3A2E', '#47412B', '#2F4036', '#2B3E4A', '#3B3450'],
+    shadow: [0, 0, 0], shadowAlpha: 0.40, glow: 0.15
+  };
+
+  const canvas = document.getElementById('squares');
+  const ctx = canvas.getContext('2d', { alpha: false });
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---- Small helpers ---- */
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, t) => a + (b - a) * t;
+  const mix3 = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
+  const rgb = c => `rgb(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])})`;
+  const smooth = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+  const ease = (dt, ms) => 1 - Math.exp(-dt / ms);
+
+  /* ---- Colour field: slow waves through the six pastels, so neighbours blend ---- */
+  function pastelAt(theme, col, row) {
+    const wave = col * 0.27 + row * 0.21
+      + 0.7 * Math.sin(col * 0.19 - row * 0.23)
+      + 0.5 * Math.sin(row * 0.29 + col * 0.08);
+    const p = ((wave % 6) + 6) % 6;
+    const i = Math.floor(p);
+    return mix3(hex(theme.pastels[i]), hex(theme.pastels[(i + 1) % 6]), p - i);
+  }
+
+  /* ---- Grid ---- */
+  let dpr = 1, W = 0, H = 0, cell = SET.size, cols = 0, rows = 0, squares = [];
+
+  function build() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    cols = Math.max(1, Math.round(W / SET.size));
+    cell = Math.max(56, Math.min(72, W / cols));
+    cols = Math.ceil(W / cell - 0.01);
+    rows = Math.ceil(H / cell);
+    squares = [];
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const shades = [LIGHT, DARK].map(theme => {
+        const bg = hex(theme.bg), pastel = pastelAt(theme, c, r);
+        return { rest: mix3(bg, pastel, theme.rest), full: mix3(bg, pastel, theme.full) };
+      });
+      // Snap edges to whole device pixels so no hairline gaps appear
+      const x0 = Math.round(c * cell * dpr), x1 = Math.round((c + 1) * cell * dpr);
+      const y0 = Math.round(r * cell * dpr), y1 = Math.round((r + 1) * cell * dpr);
+      squares.push({
+        x: (c + 0.5) * cell, y: (r + 0.5) * cell,
+        px: x0, py: y0, pw: x1 - x0, ph: y1 - y0,
+        light: shades[0], dark: shades[1], lift: 0, tint: 0, open: 1
+      });
+    }
+    makeShadow();
+    findText();
+    draw();
+  }
+
+  /* ---- One blurred square, reused for every shadow and glow (fast) ---- */
+  let shadowLight, shadowDark, glow;
+  function makeShadow() {
+    const soft = color => {
+      const s = document.createElement('canvas'), n = 128;
+      s.width = s.height = n * 2;
+      const g = s.getContext('2d');
+      // Layered rounded squares give a soft edge without relying on ctx.filter
+      for (let i = 0; i < 32; i++) {
+        const inset = 8 + i * 2;
+        g.fillStyle = `rgba(${color},${0.012 + i * 0.0021})`;
+        g.beginPath();
+        g.roundRect(inset, inset, n * 2 - inset * 2, n * 2 - inset * 2, 78 - i * 1.6);
+        g.fill();
+      }
+      return s;
+    };
+    shadowLight = soft(LIGHT.shadow);
+    shadowDark = soft(DARK.shadow);
+    glow = document.createElement('canvas');   // a round pool of warm light
+    glow.width = glow.height = 128;
+    const g = glow.getContext('2d'), pool = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    for (let i = 0; i <= 8; i++) pool.addColorStop(i / 8, `rgba(255,205,145,${(1 - smooth(i / 8)).toFixed(3)})`);
+    g.fillStyle = pool; g.fillRect(0, 0, 128, 128);
+  }
+
+  /* ---- Where the text is, line by line, so the effect can stay quiet there ---- */
+  let lines = [], openFor = null;
+  function findText() {
+    lines = [];
+    const walk = document.createTreeWalker(document.querySelector('.page'), NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    while (walk.nextNode()) {
+      if (!walk.currentNode.data.trim() || walk.currentNode.parentElement.closest('.more[inert], .timeline[inert], script')) continue;   // skip anything closed
+      range.selectNodeContents(walk.currentNode);
+      for (const b of range.getClientRects()) {
+        if (b.width > 1) lines.push([b.left, b.top + scrollY, b.right, b.bottom + scrollY]);
+      }
+    }
+    openFor = null;
+  }
+  function updateOpen() {                      // open: 0 behind text, 1 in empty space
+    if (openFor === scrollY) return;
+    openFor = scrollY;
+    const half = cell / 2, near = lines.filter(l => l[3] - scrollY > -cell * 2 && l[1] - scrollY < H + cell * 2);
+    for (const s of squares) {
+      let best = Infinity;
+      for (const l of near) {
+        const dx = Math.max(l[0] - (s.x + half), 0, s.x - half - l[2]);
+        const dy = Math.max(l[1] - scrollY - (s.y + half), 0, s.y - half - (l[3] - scrollY));
+        const d = dx * dx + dy * dy;
+        if (d < best) best = d;
+      }
+      s.open = smooth((Math.sqrt(best) - cell * 0.1) / (cell * 1.1));
+    }
+  }
+
+  /* ---- Drawing ---- */
+  let night = isDark() ? 1 : 0;                // 0 = light, 1 = dark, in between while fading
+  function draw() {
+    const raised = [];
+    for (const s of squares) {
+      let color = mix3(s.light.rest, s.dark.rest, night);
+      if (s.tint > 0.002) color = mix3(color, mix3(s.light.full, s.dark.full, night), s.tint);
+      if (s.lift > 0.004) { s.color = color; raised.push(s); }
+      // A raised square leaves its resting colour underneath
+      ctx.fillStyle = rgb(s.lift > 0.004 ? mix3(s.light.rest, s.dark.rest, night) : color);
+      ctx.fillRect(s.px, s.py, s.pw, s.ph);
+    }
+    raised.sort((a, b) => a.lift - b.lift);    // highest squares on top
+    for (const s of raised) {
+      const k = 1 + SET.grow * s.lift, w = s.pw * k, h = s.ph * k;
+      const x = s.px + (s.pw - w) / 2, y = s.py + (s.ph - h) / 2 - 3 * dpr * s.lift;
+      const spread = w * 1.62, drop = 9 * dpr * s.lift;
+      const place = [x + w / 2 - spread / 2, y + h / 2 - spread / 2 + drop, spread, spread];
+      if (night < 1) { ctx.globalAlpha = LIGHT.shadowAlpha * s.lift * (1 - night); ctx.drawImage(shadowLight, ...place); }
+      if (night > 0) { ctx.globalAlpha = DARK.shadowAlpha * s.lift * night; ctx.drawImage(shadowDark, ...place); }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = rgb(s.color);
+      ctx.beginPath(); ctx.roundRect(x, y, w, h, 11 * dpr * s.lift); ctx.fill();
+    }
+    if (night > 0 && raised.length) {          // lamplight: one warm bloom laid over everything raised
+      ctx.globalCompositeOperation = 'lighter';
+      for (const s of raised) {
+        const g = s.pw * 3.4;
+        ctx.globalAlpha = DARK.glow * Math.pow(s.lift, 1.5) * night;
+        ctx.drawImage(glow, s.px + (s.pw - g) / 2, s.py + (s.ph - g) / 2, g, g);
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  /* ---- Animation loop: runs only while something is changing ---- */
+  let frame = 0, last = 0, mouse = null, before = null, ripples = [];
+
+  function step(now) {
+    const dt = Math.min(now - last, 50); last = now;
+    let busy = false;
+    updateOpen();
+
+    const goal = isDark() ? 1 : 0;             // crossfade between modes over about 600ms
+    if (night !== goal) {
+      night = goal > night ? Math.min(goal, night + dt / 600) : Math.max(goal, night - dt / 600);
+      busy = true;
+    }
+    ripples = ripples.filter(r => now - r.start < SET.rippleLife);
+    if (ripples.length) busy = true;
+
+    const reach = cell * SET.reach;
+    for (const s of squares) {
+      let force = 0;
+      if (mouse) {                             // distance to the path the mouse just took
+        const ax = before.x, ay = before.y, bx = mouse.x - ax, by = mouse.y - ay;
+        const len = bx * bx + by * by;
+        const t = len ? Math.max(0, Math.min(1, ((s.x - ax) * bx + (s.y - ay) * by) / len)) : 1;
+        const d = Math.hypot(s.x - ax - bx * t, s.y - ay - by * t) / reach;
+        force = Math.exp(-d * d * 1.9);
+      }
+      for (const r of ripples) {
+        const age = Math.max(0, now - r.start), left = 1 - age / SET.rippleLife;
+        const d = (Math.hypot(s.x - r.x, s.y - r.y) - age * SET.rippleSpeed) / (cell * 1.15);
+        force = Math.max(force, Math.exp(-d * d) * Math.pow(left, 1.5) * SET.ripplePower);
+      }
+      if (force < 0.004) force = 0;
+      const lift = force * mix(SET.textLift, 1, s.open);
+      const tint = force * mix(SET.textTint, 1, s.open);
+      s.lift += (lift - s.lift) * ease(dt, lift > s.lift ? SET.rise : SET.settle);
+      s.tint += (tint - s.tint) * ease(dt, tint > s.tint ? SET.rise : SET.trail);
+      if (Math.abs(lift - s.lift) < 0.002) s.lift = lift; else busy = true;
+      if (Math.abs(tint - s.tint) < 0.002) s.tint = tint; else busy = true;
+    }
+    if (mouse) before = mouse;
+    draw();
+    frame = busy && !document.hidden ? requestAnimationFrame(step) : 0;
+  }
+  function wake() {
+    if (frame || document.hidden) return;
+    if (calm.matches) { night = isDark() ? 1 : 0; draw(); return; }
+    last = performance.now();
+    frame = requestAnimationFrame(step);
+  }
+  function rest() {                            // still background, nothing raised
+    cancelAnimationFrame(frame); frame = 0; mouse = null; ripples = [];
+    for (const s of squares) s.lift = s.tint = 0;
+    draw();
+  }
+
+  /* ---- Mouse, taps, scrolling ---- */
+  addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch' || calm.matches) return;
+    mouse = { x: e.clientX, y: e.clientY };
+    if (!before) before = mouse;
+    wake();
+  }, { passive: true });
+  root.addEventListener('pointerleave', () => { mouse = before = null; wake(); });
+
+  let down = null;
+  addEventListener('pointerdown', e => { down = e.isPrimary && e.button === 0 ? { x: e.clientX, y: e.clientY, t: e.timeStamp } : null; }, { passive: true });
+  addEventListener('pointercancel', () => { down = null; });
+  addEventListener('pointerup', e => {
+    const d = down; down = null;
+    if (!d || calm.matches || e.timeStamp - d.t > 500) return;
+    if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8) return;      // a drag or a text selection
+    if (e.target.closest && e.target.closest('a, button, .photos, .updates')) return;
+    const x = e.clientX, y = e.clientY + scrollY;
+    if (lines.some(l => x > l[0] - 6 && x < l[2] + 6 && y > l[1] && y < l[3])) return;   // on text
+    ripples = [...ripples.slice(-2), { x, y: e.clientY, start: performance.now() }];
+    wake();
+  });
+  addEventListener('scroll', () => { if (mouse || frame) wake(); }, { passive: true });
+
+  /* ---- Theme, resizing, hidden tabs, reduced motion ---- */
+  addEventListener('themechange', wake);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { cancelAnimationFrame(frame); frame = 0; } else wake();
+  });
+  calm.addEventListener('change', () => { rest(); wake(); });
+  let timer;
+  new ResizeObserver(() => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (canvas.clientWidth !== W || canvas.clientHeight !== H) { mouse = before = null; build(); } else findText();
+    }, 80);
+  }).observe(document.body);
+  addEventListener('resize', () => { if (canvas.clientWidth !== W || canvas.clientHeight !== H) { mouse = before = null; build(); } });
+  if (document.fonts) document.fonts.ready.then(findText);
+
+  build();
+})();
+</script>
+<script>
+/* ============ PROJECTS: open and close ============ */
+for (const button of document.querySelectorAll('.project button')) {
+  const more = document.getElementById(button.getAttribute('aria-controls'));
+  button.addEventListener('click', () => {
+    const open = more.inert;
+    more.inert = !open;
+    button.setAttribute('aria-expanded', open);
+  });
+}
+</script>
+
+<script>
+/* ============ PHOTOS ============
+   A strip of photos that keeps moving one way and loops for ever. Each photo is made of the
+   same squares as the background: they pop in quickly as it arrives, and lift under the mouse.
+   It waits while the mouse is on it. Drag it, or use the arrow keys, to move it yourself. */
+(() => {
+  /* file name in /photos (.webp), description, which part to show (0 = left side, 1 = right side) */
+  const PHOTOS = [
+    ['lake', 'Pink sky over a frozen lake', 0.35],
+    ['sunset', 'Sunset behind bare trees', 0.8],
+    ['clouds', 'Gold clouds in a teal sky', 0.3],
+    ['river', 'Golden light on buildings by a river', 0.1],
+    ['leaves', 'A path covered in yellow leaves', 0.45],
+    ['path', 'A green forest path', 0.5],
+    ['swan', 'A swan on a pond', 0.33],
+    ['tulips', 'White tulips', 0.95],
+    ['stone', 'Carved stone roofline under a blue sky', 0.5],
+    ['marina', 'A wooden dock on calm water', 0.58],
+    ['sails', 'Sailboats on a wide lake', 0.9],
+    ['city', 'A city seen from a hill at dusk', 0.5],
+    ['campus', 'Glass building on campus at dusk', 0.85],
+    ['wing', 'Plane wing above the clouds', 1]
+  ];
+  const SPEED = 0.038;                         // px per ms
+  const POP = 340;                             // ms for one square to pop in
+  const COLS = 4, ROWS = 5, GAP = 8, ROUND = 18, EDGE = 16;
+
+  const box = document.querySelector('.photos'), canvas = box.querySelector('canvas'), ctx = canvas.getContext('2d');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  canvas.setAttribute('aria-label', PHOTOS.map(p => p[1]).join('. '));
+  const files = {}, ready = {};                // photos being fetched, and photos cut to size
+  const cards = new Map();                     // photos on the strip now: born and lift for every square
+  let W = 0, H = 0, S = 0, dpr = 1, cardW = 0, stride = 0;
+  let moved = 0, speed = 0, glide = 0;         // how far the strip has travelled, and how it is moving
+  let frame = 0, last = 0, opened = 0, seen = false, held = false, mouse = null, drag = null;
+
+  function build() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    const before = stride;
+    W = box.clientWidth; H = box.clientHeight; S = H / ROWS; cardW = S * COLS; stride = cardW + GAP;
+    if (before) moved *= stride / before;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round((H + EDGE * 2) * dpr);
+    for (const i in ready) cutToSize(i, ready[i].img);
+    draw(performance.now()); wake();
+  }
+  function cutToSize(i, img) {
+    const c = document.createElement('canvas'), g = c.getContext('2d');
+    c.width = Math.round(cardW * dpr); c.height = Math.round(H * dpr); g.imageSmoothingQuality = 'high';
+    const k = Math.max(c.width / img.width, c.height / img.height), w = c.width / k, h = c.height / k;
+    g.drawImage(img, (img.width - w) * PHOTOS[i][2], (img.height - h) / 2, w, h, 0, 0, c.width, c.height);
+    ready[i] = { img, c };
+  }
+  function fetchPhoto(i) {                     // only fetched when it is about to arrive
+    if (files[i]) return;
+    const img = files[i] = new Image();
+    img.onload = () => { cutToSize(i, img); wake(); };
+    img.src = `photos/${PHOTOS[i][0]}.webp`;
+  }
+  const which = n => ((n % PHOTOS.length) + PHOTOS.length) % PHOTOS.length;
+
+  /* ---- Drawing ---- */
+  function corners(c, r, soft) {               // the outer corners of a photo stay round
+    return [c === 0 && r === 0, c === COLS - 1 && r === 0, c === COLS - 1 && r === ROWS - 1, c === 0 && r === ROWS - 1].map(outer => outer ? ROUND : soft);
+  }
+  function square(img, x, c, r, size, soft, alpha, lift) {
+    const w = S * size, dx = x + c * S + (S - w) / 2, dy = r * S + (S - w) / 2, round = corners(c, r, soft);
+    ctx.save(); ctx.globalAlpha = alpha;
+    if (lift > 0.01) {
+      ctx.beginPath(); ctx.roundRect(dx + 1.5, dy + 1.5, w - 3, w - 3, round);
+      ctx.shadowColor = `rgba(50,38,30,${0.34 * lift})`; ctx.shadowBlur = 14 * dpr * lift; ctx.shadowOffsetY = 4 * dpr * lift;
+      ctx.fillStyle = '#8A7F76'; ctx.fill(); ctx.shadowColor = 'transparent';
+    }
+    ctx.beginPath(); ctx.roundRect(dx, dy, w, w, round); ctx.clip();
+    ctx.drawImage(img, c * S * dpr, r * S * dpr, S * dpr, S * dpr, dx, dy, w, w);
+    ctx.restore();
+  }
+  function draw(now) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, EDGE * dpr);
+    ctx.clearRect(0, -EDGE, W, H + EDGE * 2);
+    const raised = [];
+    for (const [n, card] of cards) {
+      const img = ready[which(n)]?.c, x = n * stride - moved;
+      if (!img) continue;
+      ctx.save();
+      ctx.beginPath(); ctx.roundRect(x, 0, cardW, H, ROUND); ctx.clip();
+      if (card.whole < COLS * ROWS) {          // still arriving: show only the squares that have landed
+        ctx.beginPath();
+        card.born.forEach((b, q) => { if (b && now - b >= POP) ctx.rect(x + (q % COLS) * S - 0.5, (q / COLS | 0) * S - 0.5, S + 1, S + 1); });
+        ctx.clip();
+      }
+      ctx.drawImage(img, x, 0, cardW, H);
+      ctx.restore();
+      card.born.forEach((b, q) => {
+        const c = q % COLS, r = q / COLS | 0, t = (now - b) / POP;
+        if (b && t > 0 && t < 1) { const up = 1 - (1 - t) ** 3; square(img, x, c, r, 0.4 + 0.6 * up, 10 * (1 - up), Math.min(1, t * 3), 0); }
+        else if (card.lift[q] > 0.004) raised.push([card.lift[q], img, x, c, r]);
+      });
+    }
+    raised.sort((a, b) => a[0] - b[0]);
+    for (const [lift, img, x, c, r] of raised) square(img, x, c, r, 1 + 0.17 * lift, 8 * lift, 1, lift);
+  }
+
+  /* ---- Moving ---- */
+  function step(now) {
+    const dt = Math.min(now - last, 50); last = now;
+    const still = calm.matches, goal = still || held || drag ? 0 : SPEED;
+    speed += (goal - speed) * (1 - Math.exp(-dt / 320));
+    if (Math.abs(goal - speed) < 0.0004) speed = goal;
+    const part = still ? glide : glide * (1 - Math.exp(-dt / 130)); glide -= part;
+    if (Math.abs(glide) < 0.2) glide = 0;
+    if (!drag) moved += speed * dt + part;
+
+    let busy = speed !== 0 || glide !== 0;
+    const from = Math.floor((moved - cardW) / stride), to = Math.floor((moved + W) / stride);
+    for (const n of cards.keys()) if (n < from || n > to) cards.delete(n);
+    for (let n = from; n <= to + 1; n++) fetchPhoto(which(n));
+    for (let n = from; n <= to; n++) {
+      if (!cards.has(n)) cards.set(n, { born: new Array(COLS * ROWS).fill(0), lift: new Array(COLS * ROWS).fill(0), whole: 0 });
+      const card = cards.get(n), x = n * stride - moved;
+      if (!ready[which(n)]) continue;
+      card.whole = 0;
+      for (let q = 0; q < COLS * ROWS; q++) {
+        const cx = x + (q % COLS + 0.5) * S, cy = ((q / COLS | 0) + 0.5) * S;
+        if (!card.born[q]) {
+          if (still) card.born[q] = now - POP;
+          else {                               // squares land a little unevenly, so the edge is never a straight cut
+            const loose = Math.abs(Math.sin(q * 12.9 + n * 7.3) * 43758.5) % 1;
+            if (cx > -S && cx < W + S * (0.4 - 1.5 * loose)) card.born[q] = now + (now - opened < 700 ? loose * 150 + cx / W * 260 : 0);
+          }
+        }
+        if (card.born[q]) { if (now - card.born[q] >= POP) card.whole++; else busy = true; }
+        let up = 0;                            // same gentle lift as the background
+        if (mouse && !drag) { const d = Math.hypot(cx - mouse.x, cy - mouse.y) / S; up = Math.exp(-d * d * 0.9); }
+        const l = card.lift[q] + (up - card.lift[q]) * (1 - Math.exp(-dt / (up > card.lift[q] ? 90 : 240)));
+        card.lift[q] = Math.abs(up - l) < 0.003 ? up : l;
+        if (card.lift[q] !== up) busy = true;
+      }
+    }
+    draw(now);
+    frame = busy && seen && !document.hidden ? requestAnimationFrame(step) : 0;
+  }
+  function wake() { if (!frame && seen && !document.hidden) { last = performance.now(); frame = requestAnimationFrame(step); } }
+
+  /* ---- Mouse, touch and keyboard ---- */
+  const spot = e => { const b = box.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
+  box.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    box.setPointerCapture(e.pointerId);
+    drag = { x: e.clientX, t: e.timeStamp, pace: 0 }; glide = 0; wake();
+  });
+  box.addEventListener('pointermove', e => {
+    if (drag) {
+      const dx = drag.x - e.clientX, dt = Math.max(1, e.timeStamp - drag.t);
+      moved += dx; drag = { x: e.clientX, t: e.timeStamp, pace: drag.pace * 0.6 + dx / dt * 0.4 };
+    }
+    if (e.pointerType !== 'touch' && !calm.matches) { mouse = spot(e); held = true; }
+    wake();
+  });
+  function letGo(e) {
+    if (!drag) return;
+    if (e.timeStamp - drag.t < 80 && !calm.matches) glide = Math.max(-260, Math.min(260, drag.pace * 180));   // carries on a little
+    drag = null; wake();
+  }
+  box.addEventListener('pointerup', letGo);
+  box.addEventListener('pointercancel', letGo);
+  box.addEventListener('pointerleave', () => { mouse = null; held = box.matches(':focus-visible'); wake(); });
+  box.addEventListener('focus', () => { if (box.matches(':focus-visible')) held = true; });
+  box.addEventListener('blur', () => { held = false; wake(); });
+  box.addEventListener('keydown', e => {
+    const way = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (way) { e.preventDefault(); held = true; glide += way * stride; wake(); }
+  });
+
+  new IntersectionObserver(([entry]) => {
+    seen = entry.isIntersecting;
+    if (seen && !opened) opened = performance.now();
+    wake();
+  }, { threshold: 0.15 }).observe(box);
+  document.addEventListener('visibilitychange', wake);
+  calm.addEventListener('change', wake);
+  addEventListener('resize', build);
+  build();
+})();
+</script>
+</body>
 </html>
