@@ -148,7 +148,7 @@ h1 { font-size: 2.375rem; font-weight: 300; line-height: 1.15; letter-spacing: -
 .pill:focus-visible { border-radius: 1.1rem; }
 .pill .words { flex: 1; display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--glide); }
 .pill .words > * { grid-area: 1 / 1; }
-.pill .latest { min-height: 0; overflow: hidden; text-wrap: balance; }
+.pill .latest { min-height: 0; overflow: hidden; text-wrap: pretty; }
 .pill .month { flex: none; }
 .pill .month, .pill .label { color: var(--soft); }
 .pill .bell { position: relative; flex: none; width: var(--badge); height: var(--badge); }
@@ -406,7 +406,7 @@ h1 { font-size: 2.375rem; font-weight: 300; line-height: 1.15; letter-spacing: -
       <p class="role">Software Engineer Contributor, <span class="when">May to Aug 2026</span></p>
       <ul class="points">
         <li>Published “Towards Dynamic DICOM Endpoints with Diomede” in the Journal of Imaging Informatics in Medicine</li>
-        <li>Built Diomede, a fault-tolerant FastAPI service that routes medical scans across 4 GCP regions</li>
+        <li>Built Diomede, a fault-tolerant, asynchronous FastAPI service with a multi-threaded agent that routes medical scans across 4 GCP regions</li>
         <li>Ranks servers in Redis by live network speed and load, with 99.9%+ of transfers succeeding under simulated congestion</li>
         <li>Load tested with Locust at 1,256 requests per second</li>
       </ul>
