@@ -37,7 +37,7 @@
 <!-- ============ FONTS ============ -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..500&family=Instrument+Sans:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..500&family=Instrument+Sans:wght@400&family=Hi+Melody&display=swap">
 
 <style>
 /* ============ COLOURS ============
@@ -258,6 +258,74 @@ h1 { font-size: 2.375rem; font-weight: 300; line-height: 1.15; letter-spacing: -
   .gist { order: 1; width: 100%; margin: -.2rem 0 0; padding: 0; }
 }
 
+/* ============ HANDWRITING ============ */
+:root { --hand: 'Hi Melody', 'Bradley Hand', cursive; --ink: #76639B; }
+:root[data-theme="dark"] { --ink: #CDBDF0; }
+.hand { font-family: var(--hand); color: var(--ink); font-size: 1.3rem; -webkit-text-stroke: .25px currentColor; line-height: 1.1; letter-spacing: 0; }
+.ink { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.ink path { stroke-dasharray: 1; animation: pen .9s .7s ease-out both; }
+@keyframes pen { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* ============ DOODLES ============ */
+.loop { position: relative; white-space: nowrap; }
+.loop .ink { position: absolute; left: -.28rem; top: -.36rem; width: calc(100% + .75rem); height: calc(100% + .74rem); }
+.loop .ink + .ink { left: calc(100% + .45rem); top: -.5rem; width: 1rem; height: 1rem; }
+.squiggle { background: none; position: relative; white-space: nowrap; }
+.squiggle .ink { position: absolute; left: 0; bottom: -.22rem; width: 100%; height: .36rem; }
+/* ============ QUIET MODE ============ */
+.quiet { position: absolute; top: 1.25rem; right: 3.9rem; height: 2.5rem; display: flex; align-items: center; gap: .5rem; background: none; border: 0; cursor: pointer; color: var(--soft); font: inherit; font-size: .875rem; }
+.quiet:hover { color: var(--text); }
+.quiet i { position: relative; width: 1.9rem; height: 1.1rem; border-radius: .36rem; border: 1px solid currentColor; opacity: .85; }
+.quiet i::after { content: ''; position: absolute; top: 2px; left: 2px; width: calc(1.1rem - 6px); height: calc(1.1rem - 6px); border-radius: .2rem; background: #F0A9A0; transition: transform .35s cubic-bezier(.3,1.5,.5,1), background .3s; }
+.quiet[aria-checked="true"] i::after { transform: translateX(.8rem); background: var(--soft); }
+.shh { position: absolute; top: 3.55rem; right: 4.1rem; transform: rotate(-3deg); }
+.is-quiet :is(.ink, .pal, .shh, .psst) { display: none; }
+/* ============ THE LITTLE SQUARE ============ */
+.page { position: relative; }
+.pal { position: absolute; left: 0; top: 0; width: 36px; height: 40px; padding: 0; background: none; border: 0; cursor: pointer; z-index: 2; touch-action: manipulation; }
+.pal::before { content: ''; position: absolute; inset: -6px; }
+.pal svg { display: block; width: 36px; height: 40px; overflow: visible; }
+.pal .body { transform-origin: 18px 38px; }
+.pal .awake .body { animation: breathe 3.4s ease-in-out infinite; }
+.pal .asleep .body { animation: breathe 5.5s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: scale(1.025, .965); } }
+.pal .skin { fill: var(--skin, #F6C3BB); transition: fill .4s; }
+.pal .line { fill: none; stroke: #4A3F3A; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.pal .legs { stroke: var(--text); }
+.pal .eye { fill: #3B322E; animation: blink 5.2s infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes blink { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(.1); } }
+.pal .blush { fill: #EE9C95; opacity: .6; }
+.pal .open, .pal .shut { display: none; } .pal .awake .open, .pal .asleep .shut { display: block; }
+.pal .z { font: 13px var(--hand); fill: var(--ink); opacity: 0; } .pal .asleep .z { animation: zz 3.6s ease-in-out infinite both; } .pal .asleep .z + .z { animation-delay: 1.2s; } .pal .asleep .z + .z + .z { animation-delay: 2.4s; }
+@keyframes zz { 0% { opacity: 0; transform: translate(0, 5px); } 35%, 65% { opacity: .9; } 100% { opacity: 0; transform: translate(4px, -7px); } }
+.pal .say { position: absolute; right: calc(100% + .5rem); bottom: 8px; white-space: nowrap; transform: rotate(-3deg); transform-origin: right bottom; transition: opacity .25s, transform .35s cubic-bezier(.3,1.5,.5,1); }
+.pal .say.out { opacity: 0; transform: rotate(-3deg) scale(.85); }
+.psst { text-align: center; margin-top: 1.6rem; }
+@media (hover: none) { .psst.brush { display: none; } }
+.mini { position: fixed; top: -40px; width: 26px; height: 26px; border-radius: 7px; z-index: 5; pointer-events: none; display: grid; place-items: center; }
+.mini svg { width: 18px; }
+@media (max-width: 30rem) { .pal .say { font-size: 1.1rem; } .loop .ink { left: -.3rem; width: calc(100% + .6rem); } .shh { display: none; } }
+@media (prefers-reduced-motion: reduce) { .pal .asleep .z { opacity: .9; } }
+
+/* ============ A YEAR OF SQUARES ============ */
+.year { margin-top: 1.35rem; }
+.year svg { display: block; width: 100%; height: auto; overflow: visible; }
+.year rect { transition: transform .25s ease; transform-box: fill-box; transform-origin: center; }
+.year rect:hover { transform: scale(1.55); }
+.year p { display: flex; justify-content: space-between; gap: 1rem; margin-top: .55rem; font-size: .845rem; color: var(--soft); line-height: 1.3; }
+.year .hand { white-space: nowrap; }
+.year a { color: var(--text); text-decoration-thickness: 1px; text-decoration-color: var(--soft); text-underline-offset: .2em; }
+@media (max-width: 30rem) { .year p { flex-wrap: wrap; gap: .25rem 1rem; } }
+/* ============ PROJECT NOTES: each one opens as a taped paper note ============ */
+.project { --paper: #FBE3DE; } .project:nth-of-type(2) { --paper: #FAF0CB; } .project:nth-of-type(3) { --paper: #DDECD8; } .project:nth-of-type(4) { --paper: #D8E8F0; }
+[data-theme="dark"] .project { --paper: #5A3F50; } [data-theme="dark"] .project:nth-of-type(2) { --paper: #624B52; } [data-theme="dark"] .project:nth-of-type(3) { --paper: #3F5350; } [data-theme="dark"] .project:nth-of-type(4) { --paper: #3E5068; }
+.more > div { margin: 0 -1rem; padding: 0 1rem; }
+.note { position: relative; margin: .8rem 0 1.5rem; padding: 1.15rem 1.3rem 1.1rem 1.2rem; background: var(--paper); transform: rotate(-.7deg); box-shadow: 0 1px 1px rgb(90 70 55 / .07), 0 9px 16px -9px rgb(90 70 55 / .32); }
+.project:nth-of-type(even) .note { transform: rotate(.6deg); }
+.more .note .points { padding: 0; }
+.tape { position: absolute; width: 4.2rem; height: 1.15rem; background: rgb(214 200 238 / .78); top: -.6rem; left: 50%; transform: translateX(-50%) rotate(-2deg); }
+.project:nth-of-type(even) .tape { left: 78%; background: rgb(244 190 180 / .72); transform: rotate(3deg); }
+[data-theme="dark"] .tape { background: rgb(190 172 226 / .42); }
 /* ============ PHOTOS: a strip that is always moving, a little wider than the text ============ */
 .photos {
   position: relative; left: 50%; transform: translateX(-50%);
@@ -272,6 +340,24 @@ h1 { font-size: 2.375rem; font-weight: 300; line-height: 1.15; letter-spacing: -
   mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
 }
 @media (max-width: 38rem) { .photos { height: 13.75rem; } }
+
+
+/* ============ SAY HI: a square to press, like a key ============ */
+.hi { display: grid; justify-items: center; margin-top: 2.6rem; text-align: center; }
+.hi button { position: relative; width: 3.25rem; height: 3.25rem; display: grid; place-items: center; border: 0; border-radius: .95rem; background: var(--key, #F6C3BB); box-shadow: 0 5px 0 color-mix(in srgb, var(--key, #F6C3BB) 78%, #6B4A45), 0 10px 14px -4px var(--shade); cursor: pointer; transition: transform .12s ease, box-shadow .12s ease, background .3s ease; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.hi button:hover { transform: translateY(-1px); }
+.hi button:active { transform: translateY(4px); box-shadow: 0 1px 0 color-mix(in srgb, var(--key, #F6C3BB) 78%, #6B4A45), 0 2px 5px -2px var(--shade); }
+.hi button:focus-visible { border-radius: .95rem; outline-offset: 4px; }
+.hi svg { width: 1.9rem; }
+.hi .hand { margin-top: .95rem; }
+.hi .count { min-height: 1.5em; margin-top: .2rem; font-size: .845rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+.plus-one { position: absolute; left: 50%; top: -1.2rem; margin-left: -.8rem; width: 1.6rem; pointer-events: none; }
+.is-quiet .hi .hand { display: none; }
+
+/* ============ HINTS UNDER THE PHOTOS ============ */
+.psst button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.psst button[hidden] { display: none; }
+body.painting { user-select: none; -webkit-user-select: none; }
 
 /* ============ REDUCED MOTION ============ */
 @media (prefers-reduced-motion: reduce) {
@@ -308,7 +394,7 @@ h1 { font-size: 2.375rem; font-weight: 300; line-height: 1.15; letter-spacing: -
     </div>
     <p>CS @ University of Waterloo</p>
     <!-- >>> INCOMING, 1 of 2: delete this <span> on January 5 <<< -->
-    <p class="now"><span>Incoming</span> SWE @ Terminal (YC S23)</p>
+    <p class="now"><span>Incoming</span> SWE @ <span class="loop">Terminal (YC S23)<svg class="ink" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M62 4C36-1 5 6 3 20c-2 13 26 18 50 17 26-1 45-8 44-20C96 6 68 1 40 5"/></svg><svg class="ink" viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="M8 1.500c.5 4 2 5.800 6 6.500-4 .7-5.500 2.500-6 6.500-.5-4-2-5.800-6-6.500 4-.7 5.500-2.500 6-6.500z"/></svg></span></p>
 
     <!-- ============ TECH STACK ============
          Logos from simpleicons.org. The name shows when you point at one.
@@ -378,6 +464,10 @@ h1 { font-size: 2.375rem; font-weight: 300; line-height: 1.15; letter-spacing: -
       });
     })();
     </script>
+
+    <!-- ============ A YEAR OF SQUARES ============
+         One square for every day of 2026 on GitHub. The numbers are in the script near the end of this page. -->
+    <div class="year"><p><span>945 contributions on <a href="https://github.com/jess-tech-lab">GitHub</a> in 2026</span><span class="hand day" aria-hidden="true">one square a day</span></p></div>
   </header>
 
   <!-- ============ EXPERIENCE ============
@@ -405,7 +495,7 @@ h1 { font-size: 2.375rem; font-weight: 300; line-height: 1.15; letter-spacing: -
       </h2>
       <p class="role">Software Engineer Contributor, <span class="when">May to Aug 2026</span></p>
       <ul class="points">
-        <li>Published “Towards Dynamic DICOM Endpoints with Diomede” in the Journal of Imaging Informatics in Medicine</li>
+        <li><span class="squiggle">Published<svg class="ink" viewBox="0 0 70 6" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M1 3.500c5-4 8 3 13 0s8 3 13 0 8 3 13 0 8 3 13 0 9 2 16-1"/></svg></span> “Towards Dynamic DICOM Endpoints with Diomede” in the Journal of Imaging Informatics in Medicine</li>
         <li>Built Diomede, a fault-tolerant, asynchronous FastAPI service with a multi-threaded agent that routes medical scans across 4 GCP regions</li>
         <li>Ranks servers in Redis by live network speed and load, with 99.9%+ of transfers succeeding under simulated congestion</li>
         <li>Load tested with Locust at 1,256 requests per second</li>
@@ -447,13 +537,13 @@ h1 { font-size: 2.375rem; font-weight: 300; line-height: 1.15; letter-spacing: -
           <p class="gist">Language models that read car listings</p>
           <svg class="plus" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .8v10.400M.8 6h10.400"/></svg>
         </div>
-        <div class="more" id="ebay" inert><div>
+        <div class="more" id="ebay" inert><div><div class="note"><span class="tape"></span>
           <ul class="points">
             <li>Fine-tuned six transformer models, XLM-RoBERTa and German ELECTRA, for named entity recognition on vehicle listing titles</li>
             <li>Raised the score from 0.810 to 0.947 with an ensemble in PyTorch and Hugging Face</li>
             <li>Added confidence thresholds so it answers only when sure, worth 0.14 on its F-beta score</li>
             <li>Ranked 6th on the quiz leaderboard</li>
-          </ul>
+          </ul></div>
         </div></div>
       </div>
 
@@ -464,13 +554,13 @@ h1 { font-size: 2.375rem; font-weight: 300; line-height: 1.15; letter-spacing: -
           <p class="gist">User feedback into a product roadmap</p>
           <svg class="plus" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .8v10.400M.8 6h10.400"/></svg>
         </div>
-        <div class="more" id="threader" inert><div>
+        <div class="more" id="threader" inert><div><div class="note"><span class="tape"></span>
           <ul class="points">
             <li>Turns Reddit feedback into a prioritized product roadmap, stored in Supabase (Postgres)</li>
             <li>Multi-step LangChain and GPT-4o pipeline finds the root cause of each complaint</li>
             <li>Scores every issue on impact, urgency and effort</li>
             <li>Shows the results in a simple React dashboard</li>
-          </ul>
+          </ul></div>
         </div></div>
       </div>
 
@@ -481,12 +571,12 @@ h1 { font-size: 2.375rem; font-weight: 300; line-height: 1.15; letter-spacing: -
           <p class="gist">Open-source security scanner</p>
           <svg class="plus" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .8v10.400M.8 6h10.400"/></svg>
         </div>
-        <div class="more" id="nettacker" inert><div>
+        <div class="more" id="nettacker" inert><div><div class="note"><span class="tape"></span>
           <ul class="points">
             <li>Fixed a macOS multiprocessing crash in this 5.8K‑star project by tracing it to how Flask reloads in debug mode</li>
             <li>Wrote a YAML module that detects a Langflow remote code execution flaw (CVE-2025-3248), tested against live responses in Docker</li>
             <li>Both changes are merged</li>
-          </ul>
+          </ul></div>
         </div></div>
       </div>
 
@@ -497,13 +587,13 @@ h1 { font-size: 2.375rem; font-weight: 300; line-height: 1.15; letter-spacing: -
           <p class="gist">Match winners from 12 years of data</p>
           <svg class="plus" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .8v10.400M.8 6h10.400"/></svg>
         </div>
-        <div class="more" id="tennis" inert><div>
+        <div class="more" id="tennis" inert><div><div class="note"><span class="tape"></span>
           <ul class="points">
             <li>Predicts match winners with 63.9% accuracy, using a random forest in scikit-learn</li>
             <li>Built on 34,249 matches and 1,404 players over 12 years</li>
             <li>Looks at ranking, court surface, rest between matches and past results</li>
             <li>Compared it with logistic regression, tested on the 2024 season</li>
-          </ul>
+          </ul></div>
         </div></div>
       </div>
     </section>
@@ -513,10 +603,34 @@ h1 { font-size: 2.375rem; font-weight: 300; line-height: 1.15; letter-spacing: -
     <div class="photos" role="group" aria-label="Photos. Use the left and right arrow keys to move." tabindex="0">
       <canvas role="img"></canvas>
     </div>
+    <!-- ============ SAY HI ============
+         A square to press. It counts every hi, and how many people have visited. -->
+    <div class="hi">
+      <button type="button" aria-label="Say hi"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#3B322E"><circle cx="8" cy="10" r="1.500"/><circle cx="16" cy="10" r="1.500"/></g><path d="M9.800 13.800q2.200 2.200 4.400 0" fill="none" stroke="#3B322E" stroke-width="1.400" stroke-linecap="round"/></svg></button>
+      <p class="hand">press to say hi</p>
+      <p class="count" aria-live="polite"></p>
+    </div>
+    <p class="psst brush hand"><span>hold and drag to colour in the squares</span> <button type="button" hidden>start over</button></p>
   </main>
+
+  <!-- ============ THE LITTLE SQUARE ============
+       What it says at each stop is in its script, near the end of this page. -->
+  <button class="pal" type="button" aria-label="Poke the little square">
+    <svg viewBox="0 0 36 40" aria-hidden="true"><g class="awake">
+      <path class="line legs" d="M12.500 32v6.500M12.500 38.500h-2.200M23.500 32v6.500M23.500 38.500h2.200"/>
+      <g class="body"><path class="skin" d="M9.500 4.500C15 3.700 22 3.800 27.200 4.400c3 .4 4.200 1.800 4.500 4.600.5 5.300.4 11-.1 16.500-.3 3.700-1.500 5.400-4.900 5.800-5.500.6-11.700.6-17.400.1-3.200-.3-4.700-1.700-5-5C3.800 21 3.800 15 4.300 9.500c.3-3.200 2-4.600 5.200-5z"/>
+        <path class="line" d="M9.500 4.500C15 3.700 22 3.800 27.200 4.400c3 .4 4.200 1.800 4.500 4.600.5 5.300.4 11-.1 16.500-.3 3.700-1.500 5.400-4.900 5.800-5.500.6-11.700.6-17.400.1-3.200-.3-4.700-1.700-5-5C3.800 21 3.800 15 4.300 9.500c.3-3.200 2-4.600 5.200-5z"/>
+        <ellipse class="blush" cx="9.800" cy="20.500" rx="2.500" ry="1.600"/><ellipse class="blush" cx="26.200" cy="20.500" rx="2.500" ry="1.600"/>
+        <g class="open"><circle class="eye" cx="13" cy="16" r="1.700"/><circle class="eye" cx="23" cy="16" r="1.700"/><path class="line" d="M15.800 19.800q2.200 2.200 4.400 0"/></g>
+        <g class="shut"><path class="line" d="M10.800 16q2 2 4 0M21.200 16q2 2 4 0M17 20.300h2"/></g></g>
+      <text class="z" x="30" y="3">z</text><text class="z" x="36" y="-5">z</text><text class="z" x="43" y="-13">z</text>
+    </g></svg><span class="say hand out" aria-hidden="true"></span>
+  </button>
 </div>
 
-<!-- ============ LIGHT / DARK BUTTON ============ -->
+<!-- ============ QUIET MODE, LIGHT / DARK BUTTON ============ -->
+<button class="quiet" type="button" role="switch" aria-checked="false">Quiet mode<i></i></button>
+<span class="shh hand" aria-hidden="true">hides the doodles ↑</span>
 <button class="icon" id="theme" type="button"><svg class="moon"><use href="#i-moon"/></svg><svg class="sun"><use href="#i-sun"/></svg></button>
 
 <script>
@@ -554,6 +668,7 @@ systemDark.addEventListener('change', e => {
    Each square has two numbers from 0 to 1:
      lift = how far it has risen (size and shadow), falls quickly
      tint = how rich its colour is, fades more slowly, which leaves the trail
+     ink  = 1 once a visitor has coloured it in
    Every frame they ease towards a target set by the mouse and any ripples.
    When nothing is changing, the loop stops completely. */
 (() => {
@@ -628,7 +743,7 @@ systemDark.addEventListener('change', e => {
       squares.push({
         x: (c + 0.5) * cell, y: (r + 0.5) * cell,
         px: x0, py: y0, pw: x1 - x0, ph: y1 - y0,
-        light: shades[0], dark: shades[1], lift: 0, tint: 0, open: 1
+        light: shades[0], dark: shades[1], lift: 0, tint: 0, open: 1, ink: 0
       });
     }
     makeShadow();
@@ -762,7 +877,7 @@ systemDark.addEventListener('change', e => {
       }
       if (force < 0.004) force = 0;
       const lift = force * mix(SET.textLift, 1, s.open);
-      const tint = force * mix(SET.textTint, 1, s.open);
+      const tint = Math.max(force * mix(SET.textTint, 1, s.open), s.ink * mix(0.3, 0.9, s.open));
       s.lift += (lift - s.lift) * ease(dt, lift > s.lift ? SET.rise : SET.settle);
       s.tint += (tint - s.tint) * ease(dt, tint > s.tint ? SET.rise : SET.trail);
       if (Math.abs(lift - s.lift) < 0.002) s.lift = lift; else busy = true;
@@ -806,6 +921,19 @@ systemDark.addEventListener('change', e => {
     ripples = [...ripples.slice(-2), { x, y: e.clientY, start: performance.now() }];
     wake();
   });
+  /* ---- Colouring in: hold the mouse on an empty square and drag ---- */
+  const again = document.querySelector('.psst button'); let brush = false;
+  const colour = e => { const c = Math.floor(e.clientX / cell), r = Math.floor(e.clientY / cell), s = squares[r * cols + c]; if (s && !s.ink) { s.ink = 1; again.hidden = false; wake(); } };
+  addEventListener('pointerdown', e => {
+    if (e.pointerType === 'touch' || e.button || calm.matches || root.classList.contains('is-quiet') || e.target.closest('a, button, .photos, .updates, .year')) return;
+    const x = e.clientX, y = e.clientY + scrollY;
+    if (lines.some(l => x > l[0] - 6 && x < l[2] + 6 && y > l[1] && y < l[3])) return;
+    brush = { x, y: e.clientY };
+  });
+  addEventListener('pointermove', e => { if (!brush) return; if (brush !== true) { if (Math.hypot(e.clientX - brush.x, e.clientY - brush.y) < 9) return; colour({ clientX: brush.x, clientY: brush.y }); brush = true; document.body.classList.add('painting'); getSelection().removeAllRanges(); } colour(e); });
+  for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { brush = false; document.body.classList.remove('painting'); });
+  const wipe = () => { for (const s of squares) s.ink = 0; again.hidden = true; wake(); };
+  again.addEventListener('click', wipe); addEventListener('quiet', wipe);
   addEventListener('scroll', () => { if (mouse || frame) wake(); }, { passive: true });
 
   /* ---- Theme, resizing, hidden tabs, reduced motion ---- */
@@ -837,6 +965,31 @@ for (const button of document.querySelectorAll('.project button')) {
     button.setAttribute('aria-expanded', open);
   });
 }
+</script>
+
+<script>
+/* ============ A YEAR OF SQUARES: GitHub activity in the background's pastels ============ */
+(() => {
+  const DATA = [[4,18],[1,1],[1,2],[1,1],[0,0],[1,3],[1,1],[0,0],[0,0],[2,4],[1,3],[0,0],[1,3],[1,2],[1,3],[2,7],[1,1],[0,0],[0,0],[0,0],[1,2],[0,0],[0,0],[0,0],[1,2],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[1,1],[0,0],[0,0],[1,1],[0,0],[0,0],[1,1],[1,1],[1,2],[0,0],[0,0],[1,3],[1,1],[1,2],[0,0],[0,0],[0,0],[0,0],[2,5],[0,0],[1,1],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[1,3],[2,4],[1,1],[0,0],[0,0],[0,0],[0,0],[1,1],[1,2],[1,3],[4,11],[1,1],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[1,1],[1,3],[1,1],[1,2],[1,2],[1,2],[2,4],[3,9],[3,9],[4,21],[2,6],[2,5],[1,3],[1,2],[1,1],[1,1],[2,6],[1,1],[2,5],[1,2],[1,2],[4,14],[2,4],[2,6],[1,2],[2,6],[2,5],[1,2],[3,8],[2,6],[4,11],[4,11],[4,13],[4,13],[4,14],[4,11],[2,4],[3,9],[2,4],[1,1],[2,7],[1,3],[1,2],[3,10],[4,12],[2,6],[2,5],[2,6],[1,2],[2,5],[2,6],[3,9],[2,4],[2,4],[1,2],[3,8],[1,3],[1,2],[2,4],[2,4],[2,4],[1,2],[1,2],[2,4],[1,3],[1,3],[1,2],[1,2],[2,5],[1,1],[1,1],[1,1],[2,5],[1,2],[1,2],[1,2],[1,2],[1,2],[1,1],[1,2],[1,3],[2,4],[1,1],[1,3],[1,1],[2,4],[2,7],[1,2],[1,1],[1,2],[1,1],[1,1],[2,4],[1,3],[2,4],[1,1],[1,2],[1,2],[1,3],[1,1],[2,4],[1,1],[1,1],[1,1],[1,1],[1,1],[2,5],[2,4],[2,4],[0,0],[2,7],[3,9],[1,1],[2,6],[4,11],[1,3],[1,3],[1,1],[0,0],[0,0],[0,0],[2,5],[2,4],[1,2],[1,1],[0,0],[0,0],[0,0],[0,0],[0,0],[1,1],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[1,2],[1,2],[1,1],[1,2],[2,5],[1,1],[1,2],[4,11],[1,2],[1,3],[1,3],[2,7],[2,5],[2,4],[1,3],[1,1],[1,1],[1,1],[2,4],[2,5],[1,1],[1,2],[1,2],[0,0],[1,2],[0,0],[0,0],[1,1],[1,1],[1,1],[1,1],[1,1],[0,0],[0,0],[1,3],[1,1],[2,5],[2,4],[0,0],[0,0],[0,0],[1,3],[1,1],[0,0],[1,1],[1,1],[2,6],[2,4],[1,1],[1,3],[1,2],[1,3],[1,3],[2,5],[1,1],[1,2],[1,2],[2,4],[1,2],[2,4],[2,6],[1,2],[1,1],[2,6],[1,2],[1,3],[2,5],[1,2],[2,6],[1,2],[2,4],[1,2],[3,10],[1,2],[1,2],[1,3],[1,1],[2,4],[1,3],[2,4],[1,1],[1,2],[1,2],[1,2],[1,3],[2,4],[2,4],[1,2],[1,2],[1,1],[2,6],[1,3],[1,2],[0,0],[1,3],[1,2],[1,2],[2,5],[1,3],[2,5],[2,5],[1,3],[4,12],[2,7],[3,8],[1,1],[1,1],[1,1],[1,1],[2,4],[1,2],[2,4],[2,4],[4,12],[3,8]];                       // one [level, count] a day, oldest first
+  const START = '2026-01-01', RICH = ['#EFA79D', '#F2B98A', '#E6CA70', '#9FC994', '#8FBBD8', '#B3A0DC'];
+  const SKIP = new Date(START).getUTCDay(), box = document.querySelector('.year'), NS = 'http://www.w3.org/2000/svg', out = box.querySelector('.day'), P = 11, hint = out.textContent;
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const tone = t => { const p = Math.min(4.999, t * 5), i = p | 0, a = hex(RICH[i]), b = hex(RICH[i + 1]); return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * (p - i))).join()})`; };
+  function make() {
+    const show = Math.ceil((DATA.length + SKIP) / 7);
+    const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${show * P - 2} ${7 * P - 2}`); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', '945 GitHub contributions in 2026, one square a day');
+    DATA.forEach(([level, count], i) => {
+      const r = document.createElementNS(NS, 'rect'), at = i + SKIP, w = at / 7 | 0, d = new Date(START + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + i);
+      for (const [k, v] of Object.entries({ x: w * P, y: at % 7 * P, width: 9, height: 9, rx: 2.4 })) r.setAttribute(k, v);
+      r.style.fill = level ? tone(w / show) : 'var(--text)'; r.style.opacity = level ? [0, .42, .66, .86, 1][level] : .055;
+      r.addEventListener('pointerenter', () => { out.textContent = (count || 'nothing') + ' on ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).toLowerCase() + (count ? '' : ', resting'); });
+      svg.append(r);
+    });
+    svg.addEventListener('pointerleave', () => { out.textContent = hint; });
+    box.querySelector('svg')?.remove(); box.prepend(svg);
+  }
+  make();
+})();
 </script>
 
 <script>
@@ -1021,6 +1174,132 @@ for (const button of document.querySelectorAll('.project button')) {
   calm.addEventListener('change', wake);
   addEventListener('resize', build);
   build();
+})();
+</script>
+
+<script>
+/* ============ THE LITTLE SQUARE ============
+   A square that has left the background. It hops to whatever you are reading, looks at the mouse,
+   sleeps from 11 pm to 7 am Waterloo time, and wakes up when poked. */
+(() => {
+  const SKINS = ['#F6C3BB', '#F8D2AC', '#F3E0A0', '#BFDDB6', '#B4D5E6', '#D0C2EC'];
+  const POKES = ['hi!', 'boop', 'hehe', 'again!', 'that tickles'];
+  const pal = document.querySelector('.pal'), face = pal.querySelector('svg g'), say = pal.querySelector('.say'), page = document.querySelector('.page'), eyes = pal.querySelector('.open');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const stops = [...document.querySelectorAll('.entry, .projects, .photos')];
+  /* >>> WHAT IT SAYS: one for each job from the top, then projects, then photos. "" says nothing. <<< */
+  const words = [Date.now() < Date.UTC(2027, 0, 5, 5) ? 'up next!' : 'brand new!', 'from scratch to published!', 'kept the cloud up, phew!', 'my design team!', 'click one open', 'drag these'];
+  let at = -1, skin = 0, pokes = 0, awakeUntil = 0, timer, x = 0, y = 0;
+  const night = () => { const h = +new Intl.DateTimeFormat('en-US', { timeZone: 'America/Toronto', hour: 'numeric', hourCycle: 'h23' }).format(); return h >= 23 || h < 7; };
+  const asleep = () => night() && Date.now() > awakeUntil;
+  function mood() { face.setAttribute('class', asleep() ? 'asleep' : 'awake'); }
+  function speak(t) { say.classList.add('out'); clearTimeout(timer); timer = setTimeout(() => { say.textContent = t; if (t && fits()) say.classList.remove('out'); }, 180); }
+  function fits() {                           // on phones a long heading leaves no room for the note
+    const h = stops[at]?.matches('.entry') && stops[at].querySelector('h2'); if (!h) return true;
+    const g = document.createRange(); g.selectNodeContents(h);
+    return Math.max(...[...g.getClientRects()].map(b => b.right)) < pal.getBoundingClientRect().left - say.offsetWidth - 12;
+  }
+  function spot(i) {                          // feet on the line under each heading, at the right edge
+    const s = stops[i], p = page.getBoundingClientRect(), b = s.getBoundingClientRect(), pad = parseFloat(getComputedStyle(page).paddingRight);
+    const head = s.querySelector('h2'), h = s.matches('.entry') ? head.getBoundingClientRect() : b;
+    const base = s.matches('.entry') ? h.bottom - 1 : s.matches('.photos') ? h.top + 3 : h.top + 4;
+    return [p.width - pad - 38, base - p.top - 40];
+  }
+  function go(i, jump = true) {
+    const [nx, ny] = spot(i), same = i === at; if (same && nx === x && ny === y) return;
+    const ox = x, oy = y; x = nx; y = ny; at = i;
+    pal.style.transform = `translate(${x}px, ${y}px)`;
+    if (jump && !calm.matches && !same) {
+      const top = Math.min(oy, ny) - 34;
+      pal.animate([
+        { transform: `translate(${ox}px, ${oy}px) scale(1.12, .8)`, transformOrigin: '50% 100%', easing: 'cubic-bezier(.2,.7,.4,1)' },
+        { transform: `translate(${(ox + nx) / 2 + 10}px, ${top}px) scale(.94, 1.08) rotate(8deg)`, transformOrigin: '50% 100%', offset: .42, easing: 'cubic-bezier(.6,0,.8,.4)' },
+        { transform: `translate(${nx}px, ${ny}px) scale(1.14, .78)`, transformOrigin: '50% 100%', offset: .84 },
+        { transform: `translate(${nx}px, ${ny}px)`, transformOrigin: '50% 100%' }], { duration: Math.min(900, 480 + Math.abs(ny - oy) * .5) });
+    }
+    if (!same) speak(words[i]);
+  }
+  /* follow the reader: scrolling, or resting the mouse on a section */
+  let wait;
+  addEventListener('scroll', () => { clearTimeout(wait); wait = setTimeout(() => {
+    const line = innerHeight * .42; let best = 0, d = 1e9;
+    stops.forEach((s, i) => { const b = s.getBoundingClientRect(), g = b.top > line ? b.top - line : b.bottom < line ? line - b.bottom : 0; if (g < d) { d = g; best = i; } });
+    go(best);
+  }, 140); }, { passive: true });
+  stops.forEach((s, i) => s.addEventListener('pointerenter', e => { if (e.pointerType === 'touch') return; clearTimeout(wait); wait = setTimeout(() => go(i), 260); }));
+  addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch' || calm.matches) return;
+    const b = pal.getBoundingClientRect(), dx = e.clientX - b.left - 18, dy = e.clientY - b.top - 18, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 60) * 2;
+    eyes.setAttribute('transform', `translate(${(dx / d * k).toFixed(2)} ${(dy / d * k * .7).toFixed(2)})`);
+  }, { passive: true });
+  pal.addEventListener('click', () => {
+    awakeUntil = Date.now() + 9000; mood(); setTimeout(mood, 9100);
+    pal.style.setProperty('--skin', SKINS[++skin % 6]);
+    speak(POKES[pokes++ % POKES.length]);
+    if (!calm.matches) pal.querySelector('svg').animate([{ transform: 'none' }, { transform: 'translateY(2px) scale(1.16,.74)' }, { transform: 'translateY(-15px) scale(.92,1.1) rotate(-7deg)' }, { transform: 'scale(1.1,.86)' }, { transform: 'none' }], { duration: 560, easing: 'ease-out' });
+    if (pokes % 5 === 0) party();
+  });
+  /* type "hi", or poke it five times */
+  let typed = '';
+  addEventListener('keydown', e => { if (e.key.length !== 1 || e.metaKey || e.ctrlKey) return; typed = (typed + e.key.toLowerCase()).slice(-2); if (typed === 'hi') { typed = ''; party(); } });
+  addEventListener('hi', () => party());
+  function party() {
+    awakeUntil = Date.now() + 9000; mood(); setTimeout(mood, 9100); speak('hi hi hi!');
+    if (calm.matches || root.classList.contains('is-quiet')) return;
+    for (let i = 0; i < 26; i++) {
+      const m = document.createElement('span'); m.className = 'mini'; m.style.cssText = `left:${(i + .5) / 26 * 100}%;background:${SKINS[i % 6]}`;
+      m.innerHTML = '<svg viewBox="0 0 18 12"><g fill="#3B322E"><circle cx="5" cy="4" r="1.3"/><circle cx="13" cy="4" r="1.3"/></g><path d="M7 7.500q2 2 4 0" fill="none" stroke="#3B322E" stroke-width="1.200" stroke-linecap="round"/></svg>';
+      document.body.append(m);
+      const r = Math.random(), a = m.animate([{ transform: 'translateY(0) rotate(0)' }, { transform: `translateY(${Math.min(innerHeight, 1100) + 90}px) rotate(${(r - .5) * 320}deg)` }], { duration: 1900 + r * 1500, delay: Math.random() * 700, easing: 'cubic-bezier(.4,.1,.8,.7)', fill: 'both' });
+      a.onfinish = () => m.remove();
+    }
+  }
+  /* quiet mode: the plain page */
+  const quiet = document.querySelector('.quiet');
+  const setQuiet = on => { root.classList.toggle('is-quiet', on); quiet.setAttribute('aria-checked', on); if (on) dispatchEvent(new Event('quiet')); if (!on) go(Math.max(at, 0), false); };
+  quiet.addEventListener('click', () => { const on = !root.classList.contains('is-quiet'); try { localStorage.setItem('jh-quiet', on ? '1' : ''); } catch (e) {} setQuiet(on); });
+  let was = ''; try { was = localStorage.getItem('jh-quiet'); } catch (e) {} if (was) setQuiet(true);
+  const start = () => { mood(); go(Math.max(at, 1), false); };
+  start(); if (document.fonts) document.fonts.ready.then(start);
+  new ResizeObserver(() => { if (at >= 0) go(at, false); }).observe(page);
+  setInterval(mood, 30000);
+})();
+</script>
+<script>
+/* ============ SAY HI, AND THE VISITOR COUNT ============
+   The two totals are kept by abacus.jasoncameron.dev, a free counter. It is only sent "add one", nothing about the visitor.
+   Each browser counts as one visitor. If the counter cannot be reached, the numbers are simply not shown. */
+(() => {
+  const LIVE = location.hostname === 'me.simplyjec.com';
+  const NAME = LIVE ? 'me-simplyjec-com' : 'me-simplyjec-com-test';        // trying the page out never changes the real numbers
+  const MOST = 10;                             // hi's counted per visit
+  const KEYS = ['#F6C3BB', '#F8D2AC', '#F3E0A0', '#BFDDB6', '#B4D5E6', '#D0C2EC'];
+  const box = document.querySelector('.hi'), button = box.querySelector('button'), line = box.querySelector('.count');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)'), robot = navigator.webdriver;
+  let people = null, his = null, pressed = 0;
+  const ask = async (what, key) => {           // what: "hit" adds one, "get" only looks
+    const r = await fetch(`https://abacus.jasoncameron.dev/${what}/${NAME}/${key}`, { cache: 'no-store', referrerPolicy: 'no-referrer', credentials: 'omit' });
+    if (r.status === 404) return 0;            // nobody yet
+    if (!r.ok) throw new Error(r.status);
+    return (await r.json()).value;
+  };
+  const many = (n, one, more) => n.toLocaleString('en-US') + ' ' + (n === 1 ? one : more);
+  function show() { if (people !== null && his !== null) line.textContent = many(his, 'hi', "hi's") + ' from ' + many(people, 'visitor', 'visitors'); }
+
+  let been = robot; try { been = been || localStorage.getItem('jh-been'); } catch (e) {}
+  ask(been ? 'get' : 'hit', 'visitors').then(n => { people = n; if (!been) try { localStorage.setItem('jh-been', '1'); } catch (e) {} show(); }).catch(() => {});
+  ask('get', 'his').then(n => { his = n + pressed; show(); }).catch(() => {});
+
+  button.addEventListener('click', () => {
+    pressed++;
+    button.style.setProperty('--key', KEYS[pressed % 6]);
+    if (pressed <= MOST) { if (his !== null) his++; show(); if (!robot) ask('hit', 'his').catch(() => {}); }
+    if (!calm.matches) {
+      const plus = document.createElement('span'); plus.className = 'plus-one hand'; plus.textContent = 'hi!'; plus.setAttribute('aria-hidden', 'true'); button.append(plus);
+      plus.animate([{ opacity: 0, transform: 'translateY(8px) scale(.8)' }, { opacity: 1, transform: `translate(${(pressed % 3 - 1) * 9}px, -6px) rotate(${(pressed % 3 - 1) * 9}deg)`, offset: .3 }, { opacity: 0, transform: `translate(${(pressed % 3 - 1) * 16}px, -32px) rotate(${(pressed % 3 - 1) * 14}deg)` }], { duration: 950, easing: 'ease-out' }).onfinish = () => plus.remove();
+    }
+    if (pressed % 5 === 1) dispatchEvent(new Event('hi'));                  // the little squares rain down on the 1st press, then every 5th
+  });
 })();
 </script>
 </body>
